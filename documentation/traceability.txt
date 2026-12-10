@@ -1,0 +1,7 @@
+A001 — Confidentialité
+A019 — Données personnelles locales et exports privés, jamais dans dépôt public ; 
+A021 — Suppression PE
+A022 — Prérequis
+A035 — Transactions
+A035 — Transactions
+Correspondances candidates, non validées individuellement.

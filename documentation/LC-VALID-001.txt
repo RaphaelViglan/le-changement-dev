@@ -1,0 +1,12 @@
+MOD-01 — contrôle complémentaire
+Sources rouvertes : LC-PLAN, LC-REG-FINAL, LC-MAT-020, LC-PROG-001 et code.
+Node : 18/18 réussis en réexécution. Chromium : navigation localhost bloquée ERR_BLOCKED_BY_ADMINISTRATOR ; aucun test fonctionnel navigateur exécuté.
+A001 : séparation structurelle et export testés ; interface et permissions effectives en attente MOD05/27/29/30.
+A019 : brouillon sans données réelles ; dépôt distant non inspecté, minimisation MJ à tester MOD05/27/28/30.
+A021 : aucun PE dans schéma initial ; actions à tester MOD12/13/14.
+A022 : graphe des prérequis métier non implémenté ; MOD12, contrat à définir.
+A100 : version globale présente, définition/instance et migration compétence à faire MOD05/11.
+A120 : états de compétence à définir MOD11 ; non testé.
+A035 retiré de la liste MOD01 : erreur de rapprochement précédente.
+Validation partielle : tests unitaires acquis, navigateur et contrats métier ouverts. Aucun déploiement.
+Test manuel : servir le dossier via HTTPS ou localhost, ouvrir index.html, vérifier statut Prêt et export désactivé ; créer brouillon, exporter JSON et comparer au texte affiché ; recréer et vérifier ID distinct ; vérifier absence de débordement à 390px et sur ordinateur, absence d'erreur console. Sur Android répéter sur hébergement de développement distinct. Ne pas utiliser le prototype public pour ces tests.

@@ -1,0 +1,4 @@
+ANO-001 navigateur non testé
+ANO-002 permissions différées
+ANO-003 persistance et transactions différées
+ANO-004 audit individuel à vérifier
