@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createDraft,createMJ,validatePlayer,validatePair,exportPlayer,importPlayer} from '../engine/schema.js';
+const draft=()=>createDraft('campaign-test');const rec=(id='record-one',visibility='public')=>({id,visibility,text:'test',authorized:[]});
+test('initial draft and separate clocks',()=>{const s=draft();assert.equal(validatePlayer(s),s);assert.equal(s.character,null);assert.equal(s.clocks.real.activated,false);assert.equal(s.clocks.fiction.seconds,'0')});
+test('round trip exact large integer',()=>{const s=draft();s.revision='900719925474099312345';assert.deepEqual(importPlayer(exportPlayer(s)),s)});
+for(const [name,mutate] of [['unknown field',s=>s.pe=10],['wrong version',s=>s.schema=2],['negative revision',s=>s.revision='-1'],['numeric revision',s=>s.revision=1],['official mode',s=>s.mode='official'],['invalid clock',s=>s.clocks.fiction.seconds='1.5'],['missing register',s=>delete s.registers.real],['duplicate IDs',s=>{s.registers.real.push(rec());s.registers.personal.push(rec())}],['secret in player',s=>s.registers.real.push(rec('record-one','mj'))],['invalid ID',s=>s.campaignId='?'],['unknown record field',s=>s.registers.real.push({...rec(),secret:'x'})]])test(name,()=>{const s=draft();mutate(s);assert.throws(()=>validatePlayer(s))});
+test('MJ separate and export excludes secret',()=>{const s=draft(),m=createMJ(s.campaignId);m.records.push({...rec('secret-one','mj'),text:'hidden-test-value'});assert.equal(validatePair(s,m),true);assert.ok(!exportPlayer(s).includes('hidden-test-value'))});
+test('MJ mismatched revision',()=>{const s=draft(),m=createMJ(s.campaignId);m.revision='1';assert.throws(()=>validatePair(s,m))});
+test('MJ mismatched campaign',()=>assert.throws(()=>validatePair(draft(),createMJ('campaign-other'))));
+test('duplicate across partitions',()=>{const s=draft(),m=createMJ(s.campaignId);s.registers.real.push(rec());m.records.push(rec('record-one','mj'));assert.throws(()=>validatePair(s,m))});
+test('invalid JSON',()=>assert.throws(()=>importPlayer('{')));
