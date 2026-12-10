@@ -1,0 +1,2 @@
+import {createDraft,exportPlayer} from '../engine/schema.js';
+let state;const el=id=>document.getElementById(id);el('status').textContent='Prêt — brouillon uniquement';el('new').onclick=()=>{state=createDraft('campaign-'+crypto.randomUUID());el('state').textContent=exportPlayer(state);el('export').disabled=false};el('export').onclick=()=>{const url=URL.createObjectURL(new Blob([exportPlayer(state)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='LC-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
